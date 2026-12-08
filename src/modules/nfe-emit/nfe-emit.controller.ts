@@ -112,7 +112,7 @@ export class NfeEmitController {
   @Post(':id/emit')
   async emitFromDraft(
     @Param('id') id: string,
-    @Body() dto: { tenantId: string; companyId: string; naturezaOperacao?: string; transportadoraNome?: string; transportadoraCnpj?: string; freightType?: string; vehiclePlate?: string; vehicleUf?: string; volumesQty?: string; volumesSpecies?: string; volumesBrand?: string; weightNet?: string; weightGross?: string; refNFe?: string },
+    @Body() dto: { tenantId: string; companyId: string; naturezaOperacao?: string; transportadoraNome?: string; transportadoraCnpj?: string; freightType?: string; vehiclePlate?: string; vehicleUf?: string; volumesQty?: string; volumesSpecies?: string; volumesBrand?: string; weightNet?: string; weightGross?: string; refNFe?: string; informacoesAdicionais?: string },
   ) {
     return this.nfeService.emitFromDraft(id, dto)
   }

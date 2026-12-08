@@ -235,9 +235,8 @@ export default function NfeDraftDetailPage() {
         ...(draftExtra.cobrancaVencimento ? { cobrancaVencimento: draftExtra.cobrancaVencimento } : {}),
         ...(draftExtra.cobrancaValor ? { cobrancaValor: parseDecimal(draftExtra.cobrancaValor) } : {}),
         pagamentoTipo: draftExtra.pagamentoTipo,
-        ...(draftExtra.informacoesAdicionais.trim()
-          ? { informacoesAdicionais: draftExtra.informacoesAdicionais.trim() }
-          : {}),
+        // Sempre envia (mesmo vazio) para que apagar o texto também seja gravado
+        informacoesAdicionais: draftExtra.informacoesAdicionais,
         ...(draftExtra.refNFe.trim() ? { refNFe: draftExtra.refNFe.trim() } : {}),
       })
       return res.data
@@ -882,7 +881,7 @@ export default function NfeDraftDetailPage() {
           <div className="border rounded-lg p-4 space-y-3">
             <h3 className="font-semibold text-gray-800">Informações Adicionais / Complementares</h3>
             <p className="text-xs text-gray-500">
-              Texto que aparece no campo &lt;infCpl&gt; do XML e no rodapé do DANFE. Disclaimers do Simples Nacional são adicionados automaticamente.
+              Texto que aparece no campo &lt;infCpl&gt; do XML e no rodapé do DANFE. Disclaimers do Simples Nacional são adicionados automaticamente. Pode usar Enter para separar linhas: no XML cada linha vira um item separado por "|".
             </p>
             <textarea
               className="border rounded px-3 py-2 text-sm w-full min-h-[100px]"

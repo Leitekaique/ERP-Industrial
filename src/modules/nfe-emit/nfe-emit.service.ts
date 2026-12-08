@@ -460,6 +460,7 @@ export class NfeEmitService {
     weightNet?: string; weightGross?: string
     freteValor?: number
     refNFe?: string
+    informacoesAdicionais?: string
   }) {
     const tenantId = String(dto?.tenantId ?? '')
     const companyId = String(dto?.companyId ?? '')
@@ -577,6 +578,11 @@ export class NfeEmitService {
     if (dto.weightNet) updateData.weightNet = new Decimal(dto.weightNet)
     if (dto.weightGross) updateData.weightGross = new Decimal(dto.weightGross)
     if (dto.refNFe?.trim()) updateData.refNFe = dto.refNFe.trim()
+    // Texto livre das informações complementares (infCpl / DANFE). Antes não era
+    // gravado aqui: só entrava na NF se o usuário clicasse em "Ver prévia DANFE".
+    if (typeof dto.informacoesAdicionais === 'string') {
+      updateData.informacoesAdicionais = dto.informacoesAdicionais.trim() || null
+    }
     if (Object.keys(updateData).length) {
       await this.prisma.nfe.update({ where: { id: nfe.id }, data: updateData })
       Object.assign(nfe, updateData)
@@ -2266,7 +2272,14 @@ export class NfeEmitService {
     } else {
       // Para o XML: separador |
       const all = [...homologParts, ...devParts]
-      if (userText?.trim()) all.push(userText.trim())
+      // O schema da SEFAZ não aceita quebra de linha/tab no infCpl: cada linha
+      // digitada pelo usuário vira um item separado por "|" (como os demais).
+      const userXml = (userText ?? '')
+        .split(/\r?\n|\r/)
+        .map(l => l.replace(/[\x00-\x1F\x7F]/g, ' ').replace(/\s{2,}/g, ' ').trim())
+        .filter(Boolean)
+        .join('|')
+      if (userXml) all.push(userXml)
       if (tribPart) { all.push('', tribPart) }
       return all.length > 0 ? all.join('|') : undefined
     }

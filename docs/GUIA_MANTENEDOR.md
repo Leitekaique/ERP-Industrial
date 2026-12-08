@@ -1063,10 +1063,10 @@ programas com janela).
 
 ```
 cd C:\ERP-Deploy
-ATUALIZAR_ERP.bat -Versao v1.1.1
+ATUALIZAR_ERP.bat -Versao vX.Y.Z
 ```
 
-Espere **"ERP Tapajos atualizado para v1.1.1"** e aperte Enter no "Pressione qualquer
+Espere **"ERP Tapajos atualizado para vX.Y.Z"** e aperte Enter no "Pressione qualquer
 tecla". Conferência:
 
 ```

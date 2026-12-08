@@ -1,6 +1,7 @@
 import {
   Injectable,
   BadRequestException,
+  HttpException,
   InternalServerErrorException,
   Logger,
 } from '@nestjs/common'
@@ -140,6 +141,9 @@ export class NfeImportService {
 
       return { message: 'NF importada com sucesso.' }
     } catch (err: any) {
+      // Erros esperados (NF já importada, XML sem chave…) já são HttpException
+      // com status 4xx: devolve como estão, sem virar 500 nem alerta no Sentry.
+      if (err instanceof HttpException) throw err
       this.logger.error(err.message, err.stack)
       throw new InternalServerErrorException(err.message)
     }
